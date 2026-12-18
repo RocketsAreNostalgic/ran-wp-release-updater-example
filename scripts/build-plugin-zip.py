@@ -97,20 +97,26 @@ def composer_install(staging_root: pathlib.Path, updater_path: pathlib.Path | No
 				shutil.copy2(source, candidate_export / candidate_entry)
 		composer_file = staging_root / "composer.json"
 		composer = json.loads(composer_file.read_text())
-		composer["require"]["ran/wp-release-updater"] = updater_version
-		composer["repositories"] = [{"type": "path", "url": str(candidate_export), "options": {"symlink": False, "versions": {"ran/wp-release-updater": updater_version}}}] + composer.get("repositories", [])
+		composer["require"]["rocketsarenostalgic/wp-release-updater"] = updater_version
+		composer.pop("require-dev", None)
+		composer["repositories"] = [
+			{"type": "path", "url": str(candidate_export), "options": {"symlink": False, "versions": {"rocketsarenostalgic/wp-release-updater": updater_version}}},
+			{"packagist.org": False},
+		]
 		composer_file.write_text(json.dumps(composer, indent=2) + "\n")
+		staging_lock = staging_root / "composer.lock"
+		if staging_lock.exists():
+			staging_lock.unlink()
 		command[1] = "update"
-		command[2:2] = ["ran/wp-release-updater"]
 	subprocess.run(command, cwd=staging_root, check=True)
 	for forbidden in (".git", ".workspaces", "tests", "scripts", "composer.lock"):
-		if (staging_root / "vendor/ran/wp-release-updater" / forbidden).exists():
+		if (staging_root / "vendor/rocketsarenostalgic/wp-release-updater" / forbidden).exists():
 			raise RuntimeError(f"Updater vendor package unexpectedly contains {forbidden}.")
 	if updater_path is not None:
-		installed_runtime = json.loads((staging_root / "vendor/ran/wp-release-updater/runtime-copy.json").read_text())
+		installed_runtime = json.loads((staging_root / "vendor/rocketsarenostalgic/wp-release-updater/runtime-copy.json").read_text())
 		if installed_runtime["package_revision"] != json.loads((updater_path / "runtime-copy.json").read_text())["package_revision"]:
 			raise RuntimeError("Candidate updater runtime revision was not installed.")
-		installed_root = staging_root / "vendor/ran/wp-release-updater"
+		installed_root = staging_root / "vendor/rocketsarenostalgic/wp-release-updater"
 		for expected in sorted(path for path in candidate_export.rglob("*") if path.is_file()):
 			relative = expected.relative_to(candidate_export)
 			installed = installed_root / relative
@@ -125,7 +131,7 @@ def write_archive(staging_root: pathlib.Path, output: pathlib.Path) -> None:
 			if source.is_symlink():
 				raise RuntimeError(f"Refusing symlink in release archive: {source}")
 			relative = source.relative_to(staging_root).as_posix()
-			if relative not in {"ran-wp-release-updater-example.php", "LICENSE"} and not relative.startswith("vendor/ran/wp-release-updater/"):
+			if relative not in {"ran-wp-release-updater-example.php", "LICENSE"} and not relative.startswith("vendor/rocketsarenostalgic/wp-release-updater/"):
 				continue
 			info = zipfile.ZipInfo(f"{PLUGIN_SLUG}/{relative}", date_time=(1980, 1, 1, 0, 0, 0))
 			info.compress_type = zipfile.ZIP_DEFLATED

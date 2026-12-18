@@ -35,7 +35,7 @@ function ran_release_updater_example_run_child( string $ran_release_updater_exam
 $ran_release_updater_example_root      = dirname( __DIR__ );
 $ran_release_updater_example_temporary = sys_get_temp_dir() . '/ran-release-updater-example-' . bin2hex( random_bytes( 8 ) );
 $ran_release_updater_example_plugin    = $ran_release_updater_example_temporary . '/ran-wp-release-updater-example.php';
-$ran_release_updater_example_vendor    = $ran_release_updater_example_temporary . '/vendor/ran/wp-release-updater';
+$ran_release_updater_example_vendor    = $ran_release_updater_example_temporary . '/vendor/rocketsarenostalgic/wp-release-updater';
 $ran_release_updater_example_child     = $ran_release_updater_example_root . '/tests/fixtures/bootstrap-child.php';
 
 mkdir( $ran_release_updater_example_vendor, 0777, true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir -- Isolated fixture directory.

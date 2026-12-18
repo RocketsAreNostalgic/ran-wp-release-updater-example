@@ -1,6 +1,6 @@
 {
 	"name": "ran/wp-release-updater-example",
-	"description": "Minimal WordPress plugin developer demo for ran/wp-release-updater.",
+	"description": "Minimal WordPress plugin developer demo for rocketsarenostalgic/wp-release-updater.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"repositories": [
@@ -15,7 +15,7 @@
 	],
 	"require": {
 		"php": ">=8.4 <8.6",
-		"ran/wp-release-updater": "~1.0.0-beta.21"
+		"rocketsarenostalgic/wp-release-updater": "~1.0.0-beta.21"
 	},
 	"require-dev": {
 		"phpcompatibility/php-compatibility": "10.0.0-alpha2",
