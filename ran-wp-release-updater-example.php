@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAN WP Release Updater Example
  * Plugin URI: https://github.com/RocketsAreNostalgic/ran-wp-release-updater-example
- * Description: Minimal developer example for ran/wp-release-updater.
+ * Description: Minimal developer example for rocketsarenostalgic/wp-release-updater.
  * // x-release-please-start-version
  * Version: 0.2.0
  * // x-release-please-end
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ran_release_updater_example_bootstrap = __DIR__ . '/vendor/ran/wp-release-updater/bootstrap.php';
+$ran_release_updater_example_bootstrap = __DIR__ . '/vendor/rocketsarenostalgic/wp-release-updater/bootstrap.php';
 
 if ( ! is_readable( $ran_release_updater_example_bootstrap ) ) {
 

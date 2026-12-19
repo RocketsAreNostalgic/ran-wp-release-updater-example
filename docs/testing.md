@@ -22,7 +22,7 @@ asset and separate WordPress installation evidence.
 
 ## Archive qualification
 
-Inspect `vendor/ran/wp-release-updater/runtime-copy.json` in the built ZIP for
+Inspect `vendor/rocketsarenostalgic/wp-release-updater/runtime-copy.json` in the built ZIP for
 the shipped version and protocol. The builder installs from the lock with
 `--no-dev` twice and compares the resulting ZIPs byte for byte.
 

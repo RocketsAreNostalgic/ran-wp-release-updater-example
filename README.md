@@ -1,7 +1,7 @@
 # RAN WP Release Updater Example
 
 This is a minimal plugin integration for
-[`ran/wp-release-updater`](https://github.com/RocketsAreNostalgic/ran-wp-release-updater).
+[`rocketsarenostalgic/wp-release-updater`](https://github.com/RocketsAreNostalgic/ran-wp-release-updater).
 It demonstrates a passive, early registration of a GitHub-backed native
 WordPress update target; it does not add a settings screen, custom installer,
 or release publisher.
